@@ -1,5 +1,5 @@
 import axios, { type AxiosInstance } from 'axios'
-import { type TMDBResponse, toRecord } from '@/assets/filmsLibrary.ts'
+import { type TMDBResponse, toRecord } from '@/models'
 
 const api: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_TMDB_BASE_URL,

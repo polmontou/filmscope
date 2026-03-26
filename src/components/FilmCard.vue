@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { favFilmsList, type Film } from '@/assets/filmsLibrary.ts'
+import { useFilmStore } from '@/stores/filmStore.ts'
 import { getPosterUrl } from '@/services/tmdbService.ts'
 import { computed } from 'vue'
+import type { Film } from '@/models'
 const props = defineProps<{ film: Film }>()
 const emits = defineEmits(['toggleFav', 'showDetails'])
 
-const isFav = computed(() => !!favFilmsList.value[props.film.id]);
+const filmStore = useFilmStore()
+const isFav = computed(() => !!filmStore.favFilmsList[props.film.id])
 
 </script>
 
